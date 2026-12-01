@@ -42,7 +42,4 @@ a:focus { outline: 2px solid #7c9cff; outline-offset: 4px; border-radius: 2px; }
 /* ---- header ---- */
 .site-header {
   padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid #1c1f26;
-}
-
-.logo {
+  border-bottom: 1px solid
