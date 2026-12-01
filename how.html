@@ -1,0 +1,49 @@
+<main id="main">
+  <h1>How to build it</h1>
+
+  <section>
+    <h2>Use the right element</h2>
+    <p>Most accessibility comes free if you use HTML as intended. A real
+       <code>&lt;button&gt;</code> is focusable, clickable by keyboard, and announced as a
+       button. A <code>&lt;div&gt;</code> with a click handler is none of those things.
+       Same with headings: use them in order, and never pick one because of its size.</p>
+  </section>
+
+  <section>
+    <h2>Write alt text that means something</h2>
+    <p>Describe what the image communicates, not what file it is. If the image is purely
+       decorative, give it an empty alt attribute so screen readers skip it entirely.</p>
+    <pre><code>&lt;img src="ralphie.jpg" alt="Ralphie the buffalo running onto Folsom Field"&gt;
+&lt;img src="divider.png" alt=""&gt;</code></pre>
+  </section>
+
+  <section>
+    <h2>Label every input</h2>
+    <p>A placeholder is not a label. It disappears when typing starts and many screen
+       readers ignore it. Connect a real label with matching <code>for</code> and
+       <code>id</code> values.</p>
+    <pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</code></pre>
+  </section>
+
+  <section>
+    <h2>Keep contrast and focus visible</h2>
+    <p>Body text needs a contrast ratio of at least 4.5 to 1 against its background. Never
+       remove focus outlines &mdash; if the default is ugly, style it instead of deleting it.</p>
+    <pre><code>a:focus {
+  outline: 3px solid #c3f53c;
+  outline-offset: 2px;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Test it</h2>
+    <ul>
+      <li><a href="https://validator.w3.org/nu/">Nu HTML validator</a> &mdash; catches broken markup first</li>
+      <li><a href="https://wave.webaim.org/">WAVE</a> &mdash; flags contrast, alt, and label problems</li>
+      <li>Lighthouse in Chrome DevTools &mdash; a quick accessibility score</li>
+      <li>Your keyboard &mdash; unplug the mouse and try to use your own site</li>
+      <li>A screen reader &mdash; NVDA on Windows, VoiceOver on Mac, both free</li>
+    </ul>
+  </section>
+</main>
