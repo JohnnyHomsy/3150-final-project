@@ -1,32 +1,100 @@
-<main id="main">
-  <section class="hero">
-    <h1>Universal design,<br><em>in practice</em></h1>
-    <p>Universal design means building sites that work for the widest range of people
-       from the start, rather than retrofitting them later. This site covers the case
-       for it, the principles behind it, and how to implement them.</p>
-  </section>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CU Boulder at a Glance | Accessible CSS Layout</title>
 
-  <section>
-    <h2>Start here</h2>
-    <div class="cards">
-      <article class="card">
-        <h3><a href="why.html">Why</a></h3>
-        <p>How many people this affects, and where the web currently stands.</p>
-      </article>
-      <article class="card">
-        <h3><a href="what.html">What</a></h3>
-        <p>The POUR principles, WCAG conformance levels, and who they serve.</p>
-      </article>
-      <article class="card">
-        <h3><a href="how.html">How</a></h3>
-        <p>Techniques, code examples, and the tools that test your work.</p>
-      </article>
-    </div>
-  </section>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
 
-  <section class="stat">
-    <p class="stat-number">95.9%</p>
-    <p>of the top one million home pages had detectable WCAG failures in 2026,
-       up from 94.8% the year before.</p>
-  </section>
-</main>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="layout">
+
+  <header>
+    <h1>CU Boulder at a Glance</h1>
+    <p class="tagline">Colorado's flagship public research university, founded 1876</p>
+  </header>
+
+  <nav>
+    <h2 class="sr-only">Page sections</h2>
+    <ul class="nav-list">
+      <li><a href="#history">History</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#campus">Campus life</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+
+    <section id="history">
+      <h2>History</h2>
+      <p>
+        Colorado residents laid the cornerstone of Old Main in 1875, and the university
+        was formally established in 1876 &mdash; the same year Colorado joined the Union,
+        five months before statehood. What began as a single building is now the flagship
+        campus of a four-campus system and a member of the Association of American
+        Universities.
+      </p>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>
+        CU Boulder is the leading public university recipient of NASA awards and has
+        produced five Nobel laureates, four in physics and one in chemistry. The campus
+        houses a dozen research institutes working in space science, climate, quantum
+        physics, and health.
+      </p>
+    </section>
+
+    <section id="campus">
+      <h2>Campus life</h2>
+      <p>
+        Fall 2024 enrollment was 38,428 students, of whom 31,939 were undergraduates.
+        The campus sits at the foot of the Flatirons, and its sandstone-and-red-tile
+        architecture is distinctive enough to be a recognized style of its own. Buffs
+        athletics teams compete in the Big 12 Conference.
+      </p>
+    </section>
+
+  </main>
+
+  <aside id="facts">
+    <h2>Fast facts</h2>
+    <ul>
+      <li>Established <time datetime="1876-03-14">March 14, 1876</time></li>
+      <li>38,428 students (fall 2024)</li>
+      <li>5 Nobel laureates</li>
+      <li>9 MacArthur fellows</li>
+      <li>$4.6 billion economic impact</li>
+    </ul>
+  </aside>
+
+  <aside id="resources">
+    <h2>Resources</h2>
+    <ul>
+      <li><a href="https://www.colorado.edu/">University home</a></li>
+      <li><a href="https://catalog.colorado.edu/about-cu-boulder/">About CU Boulder</a></li>
+      <li><a href="https://www.colorado.edu/map/">Campus map</a></li>
+    </ul>
+  </aside>
+
+  <footer id="visit">
+    <h2>Visit</h2>
+    <address>
+      University of Colorado Boulder<br>
+      1669 Euclid Ave, Boulder, CO 80309
+    </address>
+    <p><small>Facts adapted from colorado.edu. Built as a class exercise by Johnny Homsy.</small></p>
+  </footer>
+
+</div>
+</body>
+</html>
