@@ -1,31 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why — Universal Design</title>
+  <meta name="description" content="The case for universal design: how many people it affects, why disability is situational, and why retrofitting costs more than building in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">Universal Design<span>.</span></a>
+  <nav>
+    <h2 class="sr-only">Main navigation</h2>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why.html" aria-current="page">Why</a></li>
+      <li><a href="what.html">What</a></li>
+      <li><a href="how.html">How</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+    </ul>
+  </nav>
+</header>
+
 <main id="main">
-  <h1>Why universal design</h1>
+  <div class="wrap">
 
-  <section>
-    <h2>How many people this affects</h2>
-    <p>About 1.3 billion people, or roughly 16% of the world's population, live with a
-       significant disability.</p>
-    <p>Disability is also situational and often temporary. A broken wrist, a bright screen
-       outdoors, a noisy room, and ordinary aging all change how someone uses a site.
-       Accommodating permanent impairments tends to cover these cases as well.</p>
-  </section>
+    <p class="eyebrow">The argument</p>
+    <h1 class="page-title">Why this matters</h1>
+    <p class="lead">Four reasons that hold up even if you don't personally know anyone
+       who uses a screen reader.</p>
 
-  <section>
-    <h2>Where the web stands</h2>
-    <p>WebAIM evaluates the top one million home pages each year. Its 2026 report found
-       detectable WCAG failures on 95.9% of them, averaging 56 errors per page &mdash; worse
-       than the year before, after six years of gradual improvement.</p>
-    <p>The most common failures are basic ones. Low contrast text appeared on 83.9% of
-       pages, missing image alt text on 53.1%, and missing form labels on 51%. The same
-       six issues have topped the list every year the study has run.</p>
-  </section>
+    <section class="block">
+      <p class="numeral">01</p>
+      <h2>The audience is enormous</h2>
+      <p>About 1.3 billion people — roughly 16% of the world's population — live with a
+         significant disability. That is not an edge case. It is larger than the population
+         of every country on earth except two.</p>
+      <p>Designers tend to picture a specific person here: someone blind, using a screen
+         reader. That person exists, but the group also includes people with low vision,
+         color vision deficiency, motor impairments, hearing loss, seizure disorders, and
+         cognitive or attention differences. Each one hits your interface differently.</p>
+    </section>
 
-  <section>
-    <h2>Benefits beyond disability</h2>
-    <p>Curb cuts were required for wheelchair access and are now used by strollers,
-       delivery carts, and luggage. Accessibility work on the web behaves similarly:
-       semantic markup improves search indexing, captions help anyone watching without
-       sound, and keyboard support speeds up experienced users. The tradeoff is small
-       and mostly front-loaded.</p>
-  </section>
+    <section class="block">
+      <p class="numeral">02</p>
+      <h2>Disability is often situational</h2>
+      <p>Microsoft's inclusive design work popularised a useful framing: impairments come
+         in permanent, temporary, and situational forms, and the same design solves all
+         three.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>One design, three kinds of user</caption>
+          <thead>
+            <tr>
+              <th scope="col">Permanent</th>
+              <th scope="col">Temporary</th>
+              <th scope="col">Situational</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">One arm</th>
+              <td>Broken wrist</td>
+              <td>Holding a coffee</td>
+            </tr>
+            <tr>
+              <th scope="row">Blind</th>
+              <td>Eye surgery recovery</td>
+              <td>Bright sun on a phone</td>
+            </tr>
+            <tr>
+              <th scope="row">Deaf</th>
+              <td>Ear infection</td>
+              <td>Loud bar, no headphones</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Captions were built for the first column and are used constantly by the third.
+         The same is true of high contrast, large tap targets, and keyboard support.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">03</p>
+      <h2>The side effects are the point</h2>
+      <p>Curb cuts were mandated for wheelchair access. They are now used by strollers,
+         delivery carts, rolling luggage, and anyone with a skateboard. Nobody thinks of
+         them as accessibility features anymore — they are just how sidewalks work.</p>
+
+      <blockquote>
+        <p>When you design for the edges, the middle comes along for free.</p>
+      </blockquote>
+
+      <p>The web version: semantic markup gives search engines real structure, captions
+         make video searchable and usable in silent feeds, keyboard support speeds up
+         power users, and high contrast is the only thing that works outdoors.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">04</p>
+      <h2>Retrofitting is the expensive path</h2>
+      <p>Every accessibility fix is cheap while the component is still in Figma, moderate
+         while it is still in a branch, and expensive once it is live and three teams
+         depend on it. The WebAIM data shows what happens when it is always deferred: the
+         same six failures have topped the list every year the study has run.</p>
+
+      <div class="callout">
+        <h3>The overlay trap</h3>
+        <p>Accessibility overlay widgets promise a one-line fix. Thousands of websites
+           using them have still been the subject of accessibility complaints, and the
+           disability community has broadly rejected them. There is no script you can
+           paste that makes bad markup good.</p>
+      </div>
+
+      <p>None of this requires a specialist. It requires the person building it to know
+         what the right element is — which is what the <a href="how.html">How</a> page is
+         for.</p>
+    </section>
+
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="sr-only">About this site</h2>
+    <p>Built as a final project for a universal design course at CU Boulder by Johnny Homsy.
+       Statistics from <a href="https://webaim.org/projects/million/">the WebAIM Million</a>
+       and the World Health Organization.</p>
+  </div>
+</footer>
+
+</body>
+</html>
