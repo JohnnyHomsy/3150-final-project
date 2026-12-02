@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toolkit — Universal Design</title>
+  <meta name="description" content="How to test for accessibility: automated tools, manual keyboard and screen reader checks, and a ten-minute audit you can run on any page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">Universal Design<span>.</span></a>
+  <nav>
+    <h2 class="sr-only">Main navigation</h2>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why.html">Why</a></li>
+      <li><a href="what.html">What</a></li>
+      <li><a href="how.html">How</a></li>
+      <li><a href="toolkit.html" aria-current="page">Toolkit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <p class="eyebrow">The testing</p>
+    <h1 class="page-title">Toolkit</h1>
+    <p class="lead">Automated tools catch roughly a third of real accessibility problems.
+       The other two thirds need a keyboard and ten minutes.</p>
+
+    <section class="block">
+      <p class="numeral">01</p>
+      <h2>Run the automated pass first</h2>
+      <p>These are free, take seconds, and catch the exact failures that dominate the
+         WebAIM data — contrast, missing alt, missing labels.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Automated tools, and what each one is actually good at</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Catches</th>
+              <th scope="col">Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Nu HTML Checker</th>
+              <td>Invalid or broken markup, duplicate IDs, unclosed tags</td>
+              <td><a href="https://validator.w3.org/nu/">validator.w3.org/nu</a></td>
+            </tr>
+            <tr>
+              <th scope="row">WAVE</th>
+              <td>Contrast, missing alt text, unlabelled inputs, heading order</td>
+              <td><a href="https://wave.webaim.org/">wave.webaim.org</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Lighthouse</th>
+              <td>A scored accessibility audit alongside performance</td>
+              <td>Chrome DevTools</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML5 Outliner</th>
+              <td>Sections with no heading — the "untitled" problem</td>
+              <td>Browser extension</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Fix markup errors before trusting anything else. A missing close tag makes every
+         other tool report nonsense downstream of it.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">02</p>
+      <h2>Then test it like a person</h2>
+      <p>This is the part that finds the real problems. Nothing here needs software you
+         don't already have.</p>
+
+      <ul class="checklist">
+        <li>Unplug the mouse. Reach every link, button, and form field using Tab alone.</li>
+        <li>Watch where focus goes. If you ever lose track of it, so will everyone else.</li>
+        <li>Tab once on page load — the skip link should appear and work.</li>
+        <li>Fill out a form using only the keyboard, including the dropdowns.</li>
+        <li>Zoom the browser to 200%. Nothing should be cut off or overlap.</li>
+        <li>Resize to phone width. Check tap targets are at least 44 pixels tall.</li>
+        <li>Turn the monitor off and navigate with a screen reader.</li>
+      </ul>
+
+      <div class="callout">
+        <h3>Screen readers, free</h3>
+        <p>On Windows, <a href="https://www.nvaccess.org/download/">NVDA</a> is free and is
+           what a large share of screen reader users actually run. On macOS, VoiceOver is
+           already installed — turn it on with Command + F5 and work through the built-in
+           tutorial first.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="numeral">03</p>
+      <h2>The ten-minute audit</h2>
+      <p>A short, repeatable pass you can run on anything — your own work, a client site,
+         or whatever you have open right now.</p>
+
+      <ol>
+        <li><strong>Outline it.</strong> Read the headings alone. Do they describe the page
+            without the body text? Is there exactly one <code>&lt;h1&gt;</code>?</li>
+        <li><strong>Kill the images.</strong> Does the alt text still tell the story, or
+            does the page stop making sense?</li>
+        <li><strong>Tab through.</strong> Does focus follow the visual order, or jump
+            around?</li>
+        <li><strong>Grayscale it.</strong> In DevTools, apply a grayscale filter. Is any
+            information now lost?</li>
+        <li><strong>Read one form aloud.</strong> If a label doesn't tell you what to type
+            without looking at anything else, rewrite it.</li>
+      </ol>
+
+      <p>Run that on five pages and you will have found more real problems than any
+         automated scan returns.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">04</p>
+      <h2>What this site does</h2>
+      <p>Everything argued here is applied to the page you are reading. It is built mobile
+         first, uses semantic landmarks and a skip link on every page, hides headings with
+         the clip technique rather than <code>display: none</code>, keeps all text above
+         4.5:1 in both light and dark mode, respects
+         <code>prefers-reduced-motion</code>, and is driven entirely by HTML and CSS — no
+         JavaScript required to read or navigate any of it.</p>
+
+      <p>It passes the Nu validator, WAVE, and the HTML5 Outliner, and has been walked
+         through by keyboard and screen reader.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="sr-only">About this site</h2>
+    <p>Built as a final project for a universal design course at CU Boulder by Johnny Homsy.
+       Statistics from <a href="https://webaim.org/projects/million/">the WebAIM Million</a>
+       and the World Health Organization.</p>
+  </div>
+</footer>
+
+</body>
+</html>
