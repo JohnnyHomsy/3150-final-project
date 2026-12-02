@@ -1,51 +1,191 @@
-<main id="main">
-  <h1>How to build it</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How — Universal Design</title>
+  <meta name="description" content="How to build accessible interfaces: semantic elements, alt text, form labels, focus states, contrast, and page structure, with code examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
 
-  <section>
-    <h2>Use the correct element</h2>
-    <p>A large share of accessibility comes from using HTML as intended. A
-       <code>&lt;button&gt;</code> is focusable, operable by keyboard, and announced as a
-       button by screen readers. A <code>&lt;div&gt;</code> with a click handler is none of
-       those. The same applies to headings: use them in order and choose them by rank,
-       not by size.</p>
-  </section>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-  <section>
-    <h2>Write useful alt text</h2>
-    <p>Describe what the image conveys in context, not the file itself. If an image is
-       purely decorative, give it an empty alt attribute so screen readers skip it.</p>
-    <pre><code>&lt;img src="ralphie.jpg" alt="Ralphie the buffalo running onto Folsom Field"&gt;
-&lt;img src="divider.png" alt=""&gt;</code></pre>
-  </section>
-
-  <section>
-    <h2>Label every form input</h2>
-    <p>A placeholder is not a label. It disappears once typing begins and is inconsistently
-       announced. Use a real label with matching <code>for</code> and <code>id</code>
-       values.</p>
-    <pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
-&lt;input type="email" id="email" name="email"&gt;</code></pre>
-  </section>
-
-  <section>
-    <h2>Maintain contrast and visible focus</h2>
-    <p>Body text requires a contrast ratio of at least 4.5:1 against its background. Focus
-       indicators should be styled rather than removed, so keyboard users can tell where
-       they are.</p>
-    <pre><code>a:focus {
-  outline: 3px solid #c3f53c;
-  outline-offset: 2px;
-}</code></pre>
-  </section>
-
-  <section>
-    <h2>Test the result</h2>
-    <ul>
-      <li><a href="https://validator.w3.org/nu/">Nu HTML validator</a> for markup errors</li>
-      <li><a href="https://wave.webaim.org/">WAVE</a> for contrast, alt text, and label issues</li>
-      <li>Lighthouse in Chrome DevTools for an automated accessibility score</li>
-      <li>Keyboard-only navigation, done manually</li>
-      <li>A screen reader: NVDA on Windows or VoiceOver on macOS, both free</li>
+<header class="site-header">
+  <a class="brand" href="index.html">Universal Design<span>.</span></a>
+  <nav>
+    <h2 class="sr-only">Main navigation</h2>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why.html">Why</a></li>
+      <li><a href="what.html">What</a></li>
+      <li><a href="how.html" aria-current="page">How</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
     </ul>
-  </section>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <p class="eyebrow">The code</p>
+    <h1 class="page-title">How to build it</h1>
+    <p class="lead">Five techniques that cover most of what automated tools flag. None of
+       them take longer than doing it wrong.</p>
+
+    <section class="block">
+      <p class="numeral">01</p>
+      <h2>Use the element that already does the job</h2>
+      <p>A <code>&lt;button&gt;</code> is focusable, fires on Enter and Space, and is
+         announced as a button. A styled <code>&lt;div&gt;</code> is none of those things,
+         and getting it there takes a tabindex, two key handlers, and a role.</p>
+
+      <div class="compare">
+        <div class="good">
+          <p class="tag">Do</p>
+          <pre><code>&lt;button type="button" class="btn"&gt;
+  Save draft
+&lt;/button&gt;</code></pre>
+        </div>
+        <div>
+          <p class="tag">Don't</p>
+          <pre><code>&lt;div class="btn" onclick="save()"&gt;
+  Save draft
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <p>Same logic for headings. Pick <code>&lt;h2&gt;</code> because it is the second
+         level of the outline, not because it is the size you wanted — the size is the
+         stylesheet's job.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">02</p>
+      <h2>Write alt text that carries the meaning</h2>
+      <p>Describe what the image communicates in this context, not what the file is. If
+         the image is decorative, give it an empty alt so screen readers skip it entirely —
+         omitting the attribute makes some readers announce the filename instead.</p>
+
+      <div class="compare">
+        <div class="good">
+          <p class="tag">Do</p>
+          <pre><code>&lt;img src="chart.png"
+  alt="Contrast failures rose from
+       79% to 84% in 2026"&gt;
+
+&lt;img src="flourish.svg" alt=""&gt;</code></pre>
+        </div>
+        <div>
+          <p class="tag">Don't</p>
+          <pre><code>&lt;img src="chart.png"
+  alt="chart"&gt;
+
+&lt;img src="flourish.svg"&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="numeral">03</p>
+      <h2>Label every input</h2>
+      <p>A placeholder is not a label. It disappears the moment someone types, it fails
+         contrast in most designs, and it is announced inconsistently. Connect a real
+         label by matching <code>for</code> to <code>id</code>.</p>
+
+      <div class="compare">
+        <div class="good">
+          <p class="tag">Do</p>
+          <pre><code>&lt;label for="email"&gt;
+  Email address
+&lt;/label&gt;
+&lt;input type="email" id="email"
+  name="email" autocomplete="email"&gt;</code></pre>
+        </div>
+        <div>
+          <p class="tag">Don't</p>
+          <pre><code>&lt;input type="email"
+  placeholder="Email address"&gt;</code></pre>
+        </div>
+      </div>
+
+      <p>Group related controls — radio sets, address blocks — in a
+         <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, so a screen
+         reader announces the question as well as the option.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">04</p>
+      <h2>Keep focus visible, keep contrast honest</h2>
+      <p>Deleting the focus ring makes a site unusable by keyboard while looking perfectly
+         fine to you. If the browser default is ugly, restyle it. Body text needs 4.5:1
+         against its background; large text and UI borders need 3:1.</p>
+
+      <pre><code>/* never ship this */
+:focus { outline: none; }
+
+/* ship this instead */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}</code></pre>
+
+      <p>And never let colour be the only signal. If an error state is just red text, add
+         an icon, a label, or a message — roughly 1 in 12 men has some form of colour
+         vision deficiency.</p>
+    </section>
+
+    <section class="block">
+      <p class="numeral">05</p>
+      <h2>Give the page a skeleton</h2>
+      <p>Screen reader users jump between landmarks and headings rather than reading
+         top to bottom. Semantic regions give them that map for free, and a skip link
+         lets keyboard users past the navigation on every page.</p>
+
+      <pre><code>&lt;a class="skip-link" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+&lt;header&gt;
+  &lt;nav&gt;
+    &lt;h2 class="sr-only"&gt;Main navigation&lt;/h2&gt;
+    ...
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main id="main"&gt;
+  &lt;h1&gt;Page title&lt;/h1&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Section title&lt;/h2&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt; ... &lt;/footer&gt;</code></pre>
+
+      <p>The <code>.sr-only</code> class hides that navigation heading visually while
+         leaving it in the accessibility tree — the clip technique, not
+         <code>display: none</code>, which would hide it from everyone.</p>
+
+      <div class="callout">
+        <h3>Next</h3>
+        <p>Written is not tested. The <a href="toolkit.html">toolkit</a> covers what to run
+           and, more importantly, what the automated tools will never catch.</p>
+      </div>
+    </section>
+
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="sr-only">About this site</h2>
+    <p>Built as a final project for a universal design course at CU Boulder by Johnny Homsy.
+       Statistics from <a href="https://webaim.org/projects/million/">the WebAIM Million</a>
+       and the World Health Organization.</p>
+  </div>
+</footer>
+
+</body>
+</html>
